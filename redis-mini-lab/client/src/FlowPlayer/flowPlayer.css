@@ -1,0 +1,223 @@
+:root {
+  --bg: #0b0f1a;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel2: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.65);
+  --stroke: rgba(255, 255, 255, 0.16);
+  --accent: #55ffb6;
+  --danger: #ff5d8f;
+  --shadow: 0 16px 50px rgba(0, 0, 0, 0.45);
+  --radius: 14px;
+}
+
+.flowPlayer {
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 30% 20%, rgba(85, 255, 182, 0.16), transparent 55%),
+    radial-gradient(800px 500px at 70% 80%, rgba(93, 145, 255, 0.18), transparent 60%),
+    var(--bg);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.flowHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 10px;
+  border-bottom: 1px solid var(--stroke);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+  gap: 12px;
+}
+
+.flowTitle {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.flowSubtitle {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.flowControls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn {
+  border-radius: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.btn.primary {
+  background: rgba(85, 255, 182, 0.12);
+  border-color: rgba(85, 255, 182, 0.45);
+}
+.btn.subtle {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.flowCanvas {
+  padding: 16px;
+}
+
+.flowSvg {
+  width: 100%;
+  height: auto;
+}
+
+.flowEdge {
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2;
+}
+.flowEdge + .flowEdge {
+  opacity: 0.9;
+}
+
+marker#arrow path {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.flowNodeCircle {
+  fill: rgba(255, 255, 255, 0.07);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2;
+}
+.flowNode.active .flowNodeCircle {
+  stroke: rgba(85, 255, 182, 0.8);
+  filter: drop-shadow(0 0 10px rgba(85, 255, 182, 0.22));
+}
+
+.flowNodeText {
+  fill: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.flowToken {
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  opacity: 0;
+}
+.flowToken.visible {
+  opacity: 1;
+}
+.flowToken circle {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 14px rgba(85, 255, 182, 0.45));
+}
+
+.flowDone {
+  padding: 10px 16px 14px;
+  color: var(--muted);
+  border-top: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.modalCard {
+  width: min(720px, 100%);
+  background: rgba(12, 16, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.modalHeader {
+  padding: 16px 16px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.modalKicker {
+  font-size: 12px;
+  color: var(--muted);
+}
+.modalTitle {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.modalBody {
+  padding: 14px 16px;
+}
+
+.modalExplain {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.5;
+}
+
+.modalMeta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 13px;
+}
+.chipLabel {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+.modalData {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  overflow: auto;
+  max-height: 240px;
+}
+
+.modalFooter {
+  padding: 12px 16px 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+

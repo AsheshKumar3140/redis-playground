@@ -1,0 +1,166 @@
+.appShell {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  height: 100vh;
+  background: #070a12;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.04), transparent 35%),
+    #070a12;
+  padding: 16px;
+  overflow: auto;
+}
+
+.main {
+  padding: 16px;
+  overflow: auto;
+}
+
+.brandTitle {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+.brandSub {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 13px;
+}
+
+.scenarioList {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.scenarioBtn {
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.scenarioBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.scenarioBtn.active {
+  border-color: rgba(85, 255, 182, 0.55);
+  background: rgba(85, 255, 182, 0.07);
+}
+.scenarioTitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 800;
+  font-size: 14px;
+}
+.scenarioDesc {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.panel {
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 12px;
+}
+.panelTitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.fields {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.fieldLabel {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.fieldInput {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 10px 10px;
+  outline: none;
+}
+.fieldInput:focus {
+  border-color: rgba(85, 255, 182, 0.55);
+}
+
+.runBtn {
+  margin-top: 12px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(85, 255, 182, 0.45);
+  background: rgba(85, 255, 182, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 11px 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+.runBtn:hover:enabled {
+  transform: translateY(-1px);
+  background: rgba(85, 255, 182, 0.16);
+}
+.runBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.resultPre {
+  margin: 10px 0 0;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.82);
+  max-height: 220px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.errorBox {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 93, 143, 0.5);
+  background: rgba(255, 93, 143, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.mutedSmall {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+@media (max-width: 980px) {
+  .appShell {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+}
